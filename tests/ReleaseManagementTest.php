@@ -33,6 +33,12 @@ class ReleaseManagementTest extends TestCase
 
         $executor = new Executor(self::GIT_BASE);
         $executor->exec('git init --initial-branch=main');
+        // keep the test independent of the developer's / CI runner's global git config
+        $executor->exec('git config user.name "Test"');
+        $executor->exec('git config user.email "test@example.com"');
+        $executor->exec('git config commit.gpgsign false');
+        $executor->exec('git config tag.gpgsign false');
+        $executor->exec('git config push.autoSetupRemote true');
         file_put_contents(self::TEST_FILE, 'a');
         $executor->exec('git add file.txt');
         $executor->exec('git commit -m "feat: add file.txt"');
