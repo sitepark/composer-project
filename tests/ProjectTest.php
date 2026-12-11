@@ -118,10 +118,10 @@ class ProjectTest extends TestCase
 
     public function testGetNextReleaseVersionInMainBranch(): void
     {
-        $rootPackage = $this->getMockBuilder(RootPackageInterface::class)->getMock();
+        $rootPackage = $this->createStub(RootPackageInterface::class);
         $rootPackage->method('getName')->willReturn('sitepark/foo');
 
-        $git = $this->getMockBuilder(GitProvider::class)->getMock();
+        $git = $this->createStub(GitProvider::class);
         $git->method('getCurrentBranch')->willReturn('main');
         $git->method('getVersions')->willReturn([
             '1.0.0',
@@ -134,10 +134,10 @@ class ProjectTest extends TestCase
 
     public function testGetNextReleaseVersionInSupportBranch(): void
     {
-        $rootPackage = $this->getMockBuilder(RootPackageInterface::class)->getMock();
+        $rootPackage = $this->createStub(RootPackageInterface::class);
         $rootPackage->method('getName')->willReturn('sitepark/foo');
 
-        $git = $this->getMockBuilder(GitProvider::class)->getMock();
+        $git = $this->createStub(GitProvider::class);
         $git->method('getCurrentBranch')->willReturn('support/2.x');
         $git->method('getVersionsFromMajor')->willReturn([
             '2.0.0',
@@ -151,10 +151,10 @@ class ProjectTest extends TestCase
 
     public function testGetNextReleaseVersionInHotfixBranch(): void
     {
-        $rootPackage = $this->getMockBuilder(RootPackageInterface::class)->getMock();
+        $rootPackage = $this->createStub(RootPackageInterface::class);
         $rootPackage->method('getName')->willReturn('sitepark/foo');
 
-        $git = $this->getMockBuilder(GitProvider::class)->getMock();
+        $git = $this->createStub(GitProvider::class);
         $git->method('getCurrentBranch')->willReturn('hotfix/1.1.x');
         $git->method('getVersionsFromMinor')->willReturn([
             '1.1.0',
@@ -168,10 +168,10 @@ class ProjectTest extends TestCase
 
     public function testGetVersionHotfix(): void
     {
-        $rootPackage = $this->getMockBuilder(RootPackageInterface::class)->getMock();
+        $rootPackage = $this->createStub(RootPackageInterface::class);
         $rootPackage->method('getName')->willReturn('sitepark/foo');
 
-        $git = $this->getMockBuilder(GitProvider::class)->getMock();
+        $git = $this->createStub(GitProvider::class);
         $git->method('getCurrentBranch')->willReturn('hotfix/1.1.x');
         $git->method('getVersionsFromMinor')->willReturn([
             '1.1.0',
@@ -184,11 +184,11 @@ class ProjectTest extends TestCase
 
     public function testGetVersionSupportIsDev(): void
     {
-        $rootPackage = $this->getMockBuilder(RootPackageInterface::class)->getMock();
+        $rootPackage = $this->createStub(RootPackageInterface::class);
         $rootPackage->method('getName')->willReturn('sitepark/foo');
 
 
-        $git = $this->getMockBuilder(GitProvider::class)->getMock();
+        $git = $this->createStub(GitProvider::class);
         $git->method('isDev')->willReturn(true);
         $git->method('getCurrentBranch')->willReturn('support/1.x');
         $git->method('getVersionsFromMajor')->willReturn([
@@ -203,10 +203,10 @@ class ProjectTest extends TestCase
 
     public function testGetVersionDevelop(): void
     {
-        $rootPackage = $this->getMockBuilder(RootPackageInterface::class)->getMock();
+        $rootPackage = $this->createStub(RootPackageInterface::class);
         $rootPackage->method('getName')->willReturn('sitepark/foo');
 
-        $git = $this->getMockBuilder(GitProvider::class)->getMock();
+        $git = $this->createStub(GitProvider::class);
         $git->method('getCurrentBranch')->willReturn('develop');
         $git->method('isDev')->willReturn(true);
         $git->method('getVersions')->willReturn([
@@ -220,7 +220,7 @@ class ProjectTest extends TestCase
 
     public function testGetVersionMajorBranchAlias(): void
     {
-        $rootPackage = $this->getMockBuilder(RootPackageInterface::class)->getMock();
+        $rootPackage = $this->createStub(RootPackageInterface::class);
         $rootPackage->method('getName')->willReturn('sitepark/foo');
         $rootPackage->method('getExtra')->willReturn([
             'branch-alias' => [
@@ -228,7 +228,7 @@ class ProjectTest extends TestCase
             ]
         ]);
 
-        $git = $this->getMockBuilder(GitProvider::class)->getMock();
+        $git = $this->createStub(GitProvider::class);
         $git->method('getCurrentBranch')->willReturn('develop');
         $git->method('getVersions')->willReturn([
             '1.0.0',
@@ -242,7 +242,7 @@ class ProjectTest extends TestCase
     public function testGetVersionWithMultipleMajorVersions(): void
     {
         // Arrange
-        $rootPackage = $this->getMockBuilder(RootPackageInterface::class)->getMock();
+        $rootPackage = $this->createStub(RootPackageInterface::class);
         $rootPackage->method('getName')->willReturn('sitepark/foo');
         $rootPackage->method('getExtra')->willReturn([
             'branch-alias' => [
@@ -250,7 +250,7 @@ class ProjectTest extends TestCase
             ]
         ]);
 
-        $git = $this->getMockBuilder(GitProvider::class)->getMock();
+        $git = $this->createStub(GitProvider::class);
         $git->method('getCurrentBranch')->willReturn('develop');
         $git->method('getVersions')->willReturn([
             '1.0.0',
