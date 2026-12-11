@@ -1,4 +1,3 @@
-tools/
 vendor/
 var/*
 !var/.gitkeep

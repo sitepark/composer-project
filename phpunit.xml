@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.1/phpunit.xsd"
-	cacheResultFile="var/cache/phpunit.result.cache"
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/13.5/phpunit.xsd"
+	cacheDirectory="var/cache/phpunit"
 	colors="true"
 	executionOrder="random"
 	bootstrap="vendor/autoload.php"
@@ -9,7 +9,7 @@
     displayDetailsOnTestsThatTriggerErrors="true"
     displayDetailsOnTestsThatTriggerDeprecations="true"
 >
-  <coverage cacheDirectory="var/cache/phpunit.coverage.cache">
+  <coverage>
     <report>
 	    <html outputDirectory="var/log/clover"/>
 	    <clover outputFile="var/log/clover/clover.xml"/>
