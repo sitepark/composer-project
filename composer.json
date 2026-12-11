@@ -67,7 +67,7 @@
 		],
 		"analyse:compabilitycheck": "vendor/bin/phpcs --standard=./phpcs.compabilitycheck.xml",
 		"analyse:phpcs": "vendor/bin/phpcs",
-		"analyse:phplint": "vendor/bin/phplint",
+		"analyse:phplint": "vendor/bin/phplint lint --no-progress",
 		"analyse:phpstan": "vendor/bin/phpstan analyse",
 		"cs-fix": [
 			"@cs-fix:phpcbf"
