@@ -88,6 +88,7 @@ class ProjectTest extends TestCase
     public function testGetUnstableDependencies(): void
     {
         $platform = $this->createStub(Platform::class);
+        $platform->method('getInstalledPackages')->willReturn(['sitepark/bar']);
         $platform->method('getInstalledPackageVersion')->willReturn('dev-develop');
 
         $package = $this->createStub(Link::class);
